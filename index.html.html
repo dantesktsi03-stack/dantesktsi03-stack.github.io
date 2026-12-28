@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dan’s Pails | Computer home service</title>
+<meta name="claude:search" content="A one-page portfolio for a home service computer system technician. Visitors read the repair services, pick a problem, and send an email. Blue and yellow service-shop style.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f6fa;--ink:#14233b;--blue:#1552a8;--on:#fff;--yellow:#ffc928;--line:#c5d1e2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1a2c;--ink:#e8eef8;--blue:#1b4788;--line:#2c3f5f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1a2c;--ink:#e8eef8;--blue:#1b4788;--line:#2c3f5f}
+*{box-sizing:inherit;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Barlow,system-ui,sans-serif}
+header{background:var(--blue);color:var(--on);padding:56px 20px}
+.w{max-width:680px;margin:auto}
+h1,h2{font-family:'Barlow Semi Condensed',sans-serif;line-height:1.1}
+h1{font-size:clamp(2.6rem,11vw,4.5rem)}
+h2{font-size:1.8rem;margin-bottom:12px}
+section{padding:36px 20px}
+li{padding:10px 0;border-bottom:1px solid var(--line)}
+ul{list-style:none;padding:0}
+.btn{display:inline-block;background:var(--yellow);color:#14233b;font-weight:600;padding:12px 20px;border-radius:6px;text-decoration:none;margin-top:20px}
+.p{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;padding:8px 14px;border:2px solid var(--line);border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+button[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:#14233b}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Dan’s Pails</h1>
+<p>Computer system technician. I come to your home to repair your computer.</p>
+<a class="btn" href="#book">Request a repair</a>
+</div></header>
+<section><div class="w">
+<h2>Services</h2>
+<ul>
+<li>Computer and laptop troubleshooting</li>
+<li>Operating system and software installation</li>
+<li>Virus removal and clean-up</li>
+<li>Hardware repair and upgrades</li>
+<li>Printer and network setup</li>
+</ul>
+</div></section>
+<section id="book"><div class="w">
+<h2>What’s the problem?</h2>
+<div class="p">
+<button aria-pressed="false">Won’t turn on</button>
+<button aria-pressed="false">Very slow</button>
+<button aria-pressed="false">Virus or pop-ups</button>
+<button aria-pressed="false">Printer or internet</button>
+<button aria-pressed="false">Something else</button>
+</div>
+<a class="btn" id="mail" href="mailto:dantesktsi03@gmail.com?subject=Repair%20request">Email my request</a>
+<p style="margin-top:20px">Email: <a href="mailto:dantesktsi03@gmail.com">dantesktsi03@gmail.com</a><br>Facebook: Dan’s Prado Pailangco</p>
+</div></section>
+<script>
+const b=document.querySelectorAll('button'),m=document.getElementById('mail');
+b.forEach(x=>x.onclick=()=>{b.forEach(y=>y.setAttribute('aria-pressed',y===x));
+m.href='mailto:dantesktsi03@gmail.com?subject='+encodeURIComponent('Repair request: '+x.textContent)+'&body='+encodeURIComponent('Hi, my computer problem: '+x.textContent+'\nMy address:\nBest time to visit:')});
+</script>
+</body>
+</html>
